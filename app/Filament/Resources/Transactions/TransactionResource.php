@@ -36,7 +36,9 @@ class TransactionResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return TransactionsTable::configure($table);
+        return TransactionsTable::configure(
+            $table->modifyQueryUsing(fn($query) => $query->with('category'))
+        );
     }
 
     public static function getRelations(): array

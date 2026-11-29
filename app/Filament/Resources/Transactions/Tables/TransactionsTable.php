@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Transactions\Tables;
 
+use App\Models\Transaction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -17,23 +18,27 @@ class TransactionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
-                IconColumn::make('category.is_expense')
-                    ->label('Pengeluaran')
-                    ->boolean(),
+                ImageColumn::make('category.image'),
                 TextColumn::make('category.name')
-                    ->numeric()
-                    ->sortable(),
+                    ->description(fn (Transaction $record): string => $record->note)
+                    ->searchable()
+                    ->label('Transaksi'),
+                IconColumn::make('category.is_expense')
+                    ->label('Tipe')
+                    ->trueIcon('heroicon-o-arrow-up-circle')
+                    ->falseIcon('heroicon-o-arrow-down-circle')
+                    ->trueColor('danger')
+                    ->falseColor('success')
+                    ->boolean(),
                 TextColumn::make('date')
+                    ->label('Tanggal')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('amount')
                     ->numeric()
+                    ->money('IDR', locale: 'id')
                     ->sortable(),
-                TextColumn::make('note')
-                    ->searchable(),
-                ImageColumn::make('image'),
+                
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

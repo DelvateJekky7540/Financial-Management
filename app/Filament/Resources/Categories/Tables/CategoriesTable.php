@@ -17,11 +17,16 @@ class CategoriesTable
     {
         return $table
             ->columns([
+                ImageColumn::make('image'),
                 TextColumn::make('name')
                     ->searchable(),
                 IconColumn::make('is_expense')
+                    ->label('Tipe')
+                    ->trueIcon('heroicon-s-arrow-up-circle')
+                    ->falseIcon('heroicon-s-arrow-down-circle')
+                    ->trueColor('danger')
+                    ->falseColor('success')
                     ->boolean(),
-                ImageColumn::make('image'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

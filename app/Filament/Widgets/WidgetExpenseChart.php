@@ -7,7 +7,7 @@ use Filament\Widgets\ChartWidget;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 
 class WidgetExpenseChart extends ChartWidget
 {

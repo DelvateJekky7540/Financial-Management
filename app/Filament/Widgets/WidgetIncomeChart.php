@@ -3,11 +3,11 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use Illuminate\Support\Carbon;
 
 class WidgetIncomeChart extends ChartWidget
 {
@@ -20,7 +20,7 @@ class WidgetIncomeChart extends ChartWidget
     {
         $startDate = ! is_null($this->filters['startDate'] ?? null) ?
             Carbon::parse($this->filters['startDate']) :
-            null;
+            now()->startOfMonth();
 
         $endDate = ! is_null($this->filters['endDate'] ?? null) ?
             Carbon::parse($this->filters['endDate']) :
@@ -31,8 +31,9 @@ class WidgetIncomeChart extends ChartWidget
                 start: $startDate,
                 end: $endDate,
             )
+            ->dateColumn('date_transaction')
             ->perDay()
-            ->count();
+            ->sum('amount');
 
         return [
             'datasets' => [

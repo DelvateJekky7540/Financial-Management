@@ -22,7 +22,7 @@ class TransactionForm
                 TextInput::make('amount')
                     ->required()
                     ->numeric(),
-                DatePicker::make('date')
+                DatePicker::make('date_transaction')
                     ->required(),
                 TextInput::make('note')
                     ->required(),

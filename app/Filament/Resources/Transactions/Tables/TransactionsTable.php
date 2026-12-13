@@ -30,7 +30,7 @@ class TransactionsTable
                     ->trueColor('danger')
                     ->falseColor('success')
                     ->boolean(),
-                TextColumn::make('date')
+                TextColumn::make('date_transaction')
                     ->label('Tanggal')
                     ->numeric()
                     ->sortable(),
